@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS Calendar</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 30px; }
+    input, button { padding: 8px; margin: 5px; font-size: 15px; }
+    table { margin: 20px auto; border-collapse: collapse; width: 350px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background-color: #0056b3; color: white; }
+  </style>
+</head>
+<body>
+
+  <h3>Calendar Generator</h3>
+  <input type="number" id="year" placeholder="Year (e.g. 2026)" value="2026">
+  <input type="number" id="month" placeholder="Month (1-12)" min="1" max="12" value="11">
+  <button onclick="generateCalendar()">Show Calendar</button>
+
+  <div id="calendar"></div>
+
+  <script>
+    function generateCalendar() {
+      const year = parseInt(document.getElementById("year").value);
+      const month = parseInt(document.getElementById("month").value) - 1; 
+
+      if (isNaN(year) || isNaN(month) || month < 0 || month > 11) {
+        return alert("Please enter a valid year and month (1-12)");
+      }
+
+      const firstDay = new Date(year, month, 1).getDay(); 
+      const daysInMonth = new Date(year, month + 1, 0).getDate(); 
+
+      let html = "<table><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>";
+
+   
+      for (let i = 0; i < firstDay; i++) {
+        html += "<td></td>";
+      }
+
+      // Fill dates of the month
+      for (let day = 1; day <= daysInMonth; day++) {
+        html += `<td>${day}</td>`;
+        if ((firstDay + day) % 7 === 0) {
+          html += "</tr><tr>"; // Start new row after Saturday
+        }
+      }
+
+      html += "</tr></table>";
+      document.getElementById("calendar").innerHTML = html;
+    }
+
+    generateCalendar(); // Load default calendar on open
+  </script>
+
+</body>
+</html>
